@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../static/style.css">
+    <title>AI chat</title>
+</head>
+<body>
+    <h1 style="text-align: center;">AI CHAT</h1>
+
+    <fieldset style="
+        margin: auto;
+        width: 700px;
+        height: 80vh;
+        border: 2px solid black;
+        display: flex;
+        flex-direction: column;
+    ">
+
+        {% if response %}
+            <p>{{ response }}</p>
+        {% endif %}
+
+        <div id="input" style="margin-top: auto;">
+            <form action="/" method="post" style="text-align: center;">
+
+                <textarea name="input"
+                    cols="50" rows="2"
+                    style="font-size: x-large; text-align: center;"
+                    onkeydown="if(event.key === 'Enter' && !event.shiftKey) {
+                        event.preventDefault();
+                        this.form.requestSubmit();
+                    }"></textarea>
+
+                <button type="submit" style="font-size: medium; transform: translateY(-10px);">
+                    전송
+                </button>
+
+            </form>
+        </div>
+
+    </fieldset>
+</body>
+</html>
