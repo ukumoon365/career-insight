@@ -8,7 +8,6 @@ from flask import current_app
 
 # 무료 임베딩 (추후 유료 변경 예정)
 from transformers import AutoTokenizer
-from langchain_huggingface import HuggingFaceEmbeddings
 
 bp = Blueprint("upload", __name__, url_prefix="/")
 
@@ -43,13 +42,13 @@ def pdf():
             )
         )
             pdf_chunks = text_splitter.split_text(pdf_text)
-            if not pdf_chunks:
-                return render_template("PDF_upload.html")
             vector(pdf_chunks)
-        else:
-            pass
+        if pdf_file:
+            # PDF 처리
+            return redirect(url_for('chat.chat'))
 
-    return redirect(url_for('chat.chat'))
+    # GET 요청 또는 pdf_file이 없는 경우
+    return render_template('PDF_upload.html')
 
 
 def vector(pdf_chunks):

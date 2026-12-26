@@ -35,7 +35,7 @@ def chat():
             prompt = ChatPromptTemplate.from_messages([
                 ("system", 
                 """
-                친절한 AI, 다음 문서에 기반하여 사용자의 질문에 대해 사실만 답변하세요
+                친절한 AI, 다음 문서에 기반하여 사용자의 질문에 대해 사실만 답변, 마크업 사용해서 답변해줘
                 문서 = {user_PDF}
                 사용자 질문 = {user_input}
                     """
@@ -54,6 +54,6 @@ def chat():
             chain = prompt | llm | StrOutputParser()
             response = chain.invoke({"input": user_input})
 
-        return render_template("/chat_main.html", response=response)
+        return render_template("/chat_main.html", response=response, user_input=user_input)
     else:
         return render_template("chat_main.html", response=None)
