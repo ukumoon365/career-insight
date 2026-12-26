@@ -11,3 +11,6 @@ __pycache__/
 
 # IDE
 .vscode/
+
+# 벡터DB
+vectorstore/

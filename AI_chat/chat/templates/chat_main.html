@@ -7,24 +7,15 @@
     <title>AI chat</title>
 </head>
 <body>
-    <h1 style="text-align: center;">AI CHAT</h1>
-
-    <fieldset style="
-        margin: auto;
-        width: 700px;
-        height: 80vh;
-        border: 2px solid black;
-        display: flex;
-        flex-direction: column;
-    ">
-
+    <h1>AI CHAT</h1>
+    <fieldset style="display: flex">
         {% if response %}
             <p>{{ response }}</p>
         {% endif %}
-
         <div id="input" style="margin-top: auto;">
-            <form action="/" method="post" style="text-align: center;">
-
+            <form action="/chat" method="post" style="text-align: center;">
+                <a href="{{url_for('upload.pdf')}}">PDF</a>
+                <br>
                 <textarea name="input"
                     cols="50" rows="2"
                     style="font-size: x-large; text-align: center;"
@@ -36,10 +27,9 @@
                 <button type="submit" style="font-size: medium; transform: translateY(-10px);">
                     전송
                 </button>
-
             </form>
         </div>
-
     </fieldset>
+
 </body>
 </html>
