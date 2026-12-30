@@ -88,9 +88,14 @@ def pdf():
     return render_template('PDF_upload.html')
 
 
-def vector(pdf_chunks):
+def vector(pdf_chunks,filename):
     VECTORSTORE_PATH = "vectorstore" # 현재 작업 디렉터리 기준으로 경로 설정
     embeddings = get_embeddings()
+
+    metadatas = [
+        {"filename": filename}
+        for _ in pdf_chunks
+    ]
 
     if os.path.exists(VECTORSTORE_PATH):    # os.path.exists 해당 경로에 폴더가 있는지 확인
         vectorstore = FAISS.load_local(
@@ -100,12 +105,13 @@ def vector(pdf_chunks):
             # 역직렬화: 파일 → Python 객체
             # 직렬화: 객체 → 파일로 저장
         )
-        vectorstore.add_texts(pdf_chunks)
+        vectorstore.add_texts(pdf_chunks, metadatas)
 
     else:
         vectorstore = FAISS.from_texts(
             pdf_chunks,
-            embeddings
+            embeddings,
+            metadatas
         )
 
     vectorstore.save_local(VECTORSTORE_PATH) # 지정 경로에 저장

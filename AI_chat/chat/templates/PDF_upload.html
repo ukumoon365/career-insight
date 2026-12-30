@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +13,20 @@
         <input type="file" name="pdf">
         <button type="submit">업로드</button>
     </form>
+    <div>
+    <fieldset style="border: solid 2px; width: 40%; margin: auto; ">
+        <label>PDF list</label>
+        {% if vectorstore %}
+            {% for doc in vectorstore.docstore._dict.values() %}
+                <dl>
+                    <dt style="text-align: center;"> {{doc.metadata.filename}} </dt>
+                </dl>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">업로드된 문서가 없습니다</p>
+        {% endif %}
+    </fieldset>
+    </div>
     </fieldset>
 </body>
 </html>
